@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3faf4">
+  <meta name="description" content="An illustrated introduction to Korea’s March First Independence Movement of 1919.">
+  <title>Korea’s March First Movement | Illustrated History</title>
+  <style>
+    :root { color-scheme: light; --paper: #f3faf4; --ink: #17263f; --muted: #425262; --line: #bacfcd; --red: #a33341; --coral: #ffb3a4; --mint: #baf0d6; --white: #fbfffa; }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 1rem; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 "Segoe UI", "Malgun Gothic", sans-serif; overflow-wrap: anywhere; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #165a7a; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .skip { position: absolute; left: 1rem; top: -100px; z-index: 10; background: white; padding: .5rem; }
+    .skip:focus { top: .5rem; }
+    header { border-bottom: 1px solid var(--line); }
+    .mast { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: .8rem 2rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-weight: 850; letter-spacing: -.035em; white-space: nowrap; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; transform: rotate(-7deg); border: 2px solid var(--ink); border-radius: 8px; background: var(--coral); font-size: 20px; }
+    nav { display: flex; gap: clamp(.55rem, 2.7vw, 1.7rem); flex-wrap: wrap; font-size: .9rem; font-weight: 750; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .hero { margin-top: 30px; position: relative; display: grid; grid-template-columns: .95fr 1.05fr; border: 3px solid var(--ink); box-shadow: 5px 6px var(--ink); border-radius: 24px; background: linear-gradient(135deg, #c4f3db, #a5e4ed); overflow: hidden; }
+    .hero-copy { align-self: center; z-index: 1; padding: clamp(26px, 4.5vw, 54px); padding-right: 0; }
+    .edition, .chapter { display: inline-block; line-height: 1.2; font-size: .8rem; font-weight: 900; letter-spacing: .045em; color: var(--red); }
+    .edition { color: var(--ink); background: var(--white); border: 2px solid var(--ink); box-shadow: 2px 2px var(--ink); padding: .45rem .75rem; border-radius: 6px; transform: rotate(-3deg); }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1 { margin-top: .32em; font-size: clamp(2.65rem, 6.1vw, 5.35rem); line-height: .98; font-weight: 900; letter-spacing: -.07em; }
+    h1 span { color: var(--red); }
+    .hero-copy p { margin-top: 1.15rem; font-weight: 650; max-width: 34ch; }
+    .cta { display: inline-block; margin-top: 1.1rem; padding: .52rem .95rem; background: var(--ink); color: var(--white); border-radius: 9px; font-size: .9rem; text-decoration: none; font-weight: 800; }
+    .cta:hover { background: #304666; }
+    .hero-art { min-width: 0; position: relative; align-self: end; }
+    canvas { display: block; width: 100%; height: auto; }
+    figcaption { padding: 2px 9px 4px; position: absolute; bottom: 8px; right: 9px; border-radius: 4px; background: var(--white); color: var(--ink); font-size: .7rem; }
+    section { margin-block: 55px; scroll-margin-top: .6rem; }
+    h2 { font-size: clamp(1.65rem, 4.2vw, 2.5rem); line-height: 1.15; letter-spacing: -.05em; margin: .28rem 0 1.05rem; }
+    h3 { font-size: 1.23rem; line-height: 1.35; letter-spacing: -.025em; margin: .45rem 0 .5rem; }
+    .summary { margin-block: 31px 49px; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; border-block: 1px solid var(--line); }
+    .summary div { padding: .8rem 1rem; }
+    .summary div + div { border-left: 1px solid var(--line); }
+    .summary dt { color: var(--red); font-size: .75rem; font-weight: 900; }
+    .summary dd { margin: 0; font-size: 1rem; font-weight: 850; letter-spacing: -.04em; }
+    .panels { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .panel { display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--ink); box-shadow: 3px 4px var(--ink); border-radius: 13px; background: var(--white); }
+    .panel-art { border-bottom: 2px solid var(--ink); background: #b8e5ef; }
+    .panel:nth-child(2) .panel-art { background: #c9f0d8; }
+    .panel:nth-child(3) .panel-art { background: #ffd1c4; }
+    .panel-body { padding: 18px 19px 22px; }
+    .panel p, .band p, .words dd { font-size: .94rem; }
+    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; }
+    .timeline li { padding: .8rem .85rem; border-top: 4px solid var(--red); background: var(--white); border-radius: 0 0 10px 10px; font-size: .9rem; }
+    .timeline strong { display: block; font-size: 1rem; margin-bottom: .2rem; }
+    .band { background: var(--mint); border: 2px solid var(--ink); box-shadow: 3px 4px var(--ink); border-radius: 14px; padding: clamp(19px, 4vw, 32px); }
+    .band h2 { margin-bottom: .7rem; }
+    .band p + p { margin-top: .7rem; }
+    .words { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .words div { border: 1px solid var(--line); padding: .75rem .9rem; border-radius: 10px; background: var(--white); }
+    .words dt { font-weight: 900; color: var(--red); }
+    .words dd { margin: .15rem 0 0; }
+    .quiz { background: #d7eff7; border: 2px solid var(--ink); box-shadow: 3px 4px var(--ink); border-radius: 15px; padding: clamp(19px, 4vw, 34px); }
+    details { background: var(--white); border: 1px solid #53718c; border-radius: 10px; margin-top: .6rem; }
+    summary { cursor: pointer; padding: .73rem .9rem; font-weight: 800; }
+    summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+    details p { padding: 0 .9rem .73rem; }
+    .legacy { border: 2px solid var(--ink); border-radius: 15px; background: var(--ink); color: var(--white); padding: clamp(22px, 5vw, 48px); }
+    .legacy h2 { color: var(--coral); }
+    .legacy p { max-width: 65ch; }
+    .fact-check > p { max-width: 76ch; }
+    .fact-legend, .fact-sources { list-style: none; padding: 0; }
+    .fact-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.15rem; margin: .85rem 0 1.15rem; font-size: .82rem; }
+    .fact-legend li { display: flex; align-items: center; gap: .45rem; }
+    .fact-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--white); font-size: .9rem; }
+    .fact-table thead { background: var(--ink); color: var(--white); }
+    .fact-table th, .fact-table td { padding: .7rem .85rem; text-align: left; vertical-align: top; }
+    .fact-table thead th:first-child { width: 34%; }
+    .fact-table tbody tr + tr > * { border-top: 1px solid var(--line); }
+    .fact-table tbody tr:nth-child(even) { background: #f2f9f6; }
+    .fact-table .fact-result { width: 8.4rem; text-align: right; }
+    .fact-status { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; border: 1px solid currentColor; border-radius: 999px; padding: .12em .62em; font-size: .8rem; font-weight: 800; }
+    .fact-status::before { content: ""; width: .58em; height: .58em; background: currentColor; border-radius: 50%; }
+    .fact-status--true { color: #14532d; background: #d8f5df; }
+    .fact-status--partial { color: #6b4600; background: #fff0b5; }
+    .fact-status--false { color: #8d1f2b; background: #ffe0e4; }
+    .fact-sources { display: flex; flex-wrap: wrap; gap: .1em .8em; margin: .28rem 0 0; color: #335c67; font-size: .84em; }
+    .fact-sources a { text-underline-offset: .16em; }
+    @media(max-width: 540px) {
+      .fact-table { font-size: .8rem; }
+      .fact-table th, .fact-table td { padding: .55rem .45rem; }
+      .fact-table .fact-result { width: 6rem; }
+      .fact-status { font-size: .72rem; }
+    }
+    footer { border-top: 1px solid var(--line); padding: 23px 0 36px; font-size: .85rem; color: var(--muted); }
+    footer h2 { font-size: 1.1rem; margin-bottom: .5rem; }
+    footer ul { margin: 0; padding-left: 1.15rem; }
+    footer a { text-underline-offset: 3px; }
+    @media(max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 24px 24px 0; }
+      .hero-copy p { max-width: none; }
+      .hero-art { margin-top: -2%; }
+      .hero-art canvas { max-height: 420px; object-fit: contain; object-position: bottom; }
+      .panels { grid-template-columns: 1fr; }
+      .panel { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); }
+      .panel-art { border-bottom: 0; border-right: 2px solid var(--ink); align-content: center; }
+      .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media(max-width: 460px) {
+      .wrap { width: calc(100% - 30px); }
+      .mast { align-items: flex-start; flex-direction: column; padding: .7rem 0; gap: .35rem; }
+      nav { gap: .85rem; }
+      .hero { margin-top: 17px; }
+      .hero-copy { padding: 20px 14px 0; }
+      .hero-art { margin-top: 0; }
+      .summary div { padding: .65rem .43rem; }
+      .summary dd { font-size: .82rem; }
+      .panel { display: flex; }
+      .panel-art { border-right: 0; border-bottom: 2px solid var(--ink); }
+      .words { grid-template-columns: 1fr; }
+      section { margin-block: 40px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to the story</a>
+  <header>
+    <div class="wrap mast">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✦</span> Korea in Stories</a>
+      <nav aria-label="Contents">
+        <a href="#story">Story</a><a href="#timeline">Timeline</a><a href="#words">Words</a><a href="#quiz">Quiz</a><a href="#fact-check" lang="ko">팩트체크</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="edition">KOREA · MARCH 1, 1919</span>
+        <h1>March First<br><span>Movement</span></h1>
+        <p>“Long live Korean independence!” Students, farmers, and neighbors took to the streets to call for a free Korea.</p>
+        <a class="cta" href="#story">Read the story ↓</a>
+      </div>
+      <figure class="hero-art">
+        <canvas id="cover" width="1080" height="820" role="img" aria-label="Illustration of Korean protesters raising flags and calling for independence"></canvas>
+        <figcaption>Illustration inspired by the 1919 protests</figcaption>
+      </figure>
+    </div>
+    <dl class="summary" aria-label="The movement at a glance">
+      <div><dt>WHEN</dt><dd>March 1, 1919</dd></div>
+      <div><dt>WHERE</dt><dd>Across Korea</dd></div>
+      <div><dt>WHY</dt><dd>Korean independence</dd></div>
+    </dl>
+    <section id="story">
+      <span class="chapter">THE ILLUSTRATED STORY</span>
+      <h2>How the call for freedom spread</h2>
+      <div class="panels">
+        <article class="panel">
+          <div class="panel-art"><canvas id="town" width="640" height="280" aria-hidden="true"></canvas></div>
+          <div class="panel-body"><span class="chapter">BEFORE THE MARCHES</span><h3>Koreans wanted to govern themselves</h3><p>Japan took control of Korea in 1910. Koreans lived under Japanese colonial rule. Many wanted to make their own decisions about their country again.</p></div>
+        </article>
+        <article class="panel">
+          <div class="panel-art"><canvas id="letter" width="640" height="280" aria-hidden="true"></canvas></div>
+          <div class="panel-body"><span class="chapter">MARCH 1, 1919</span><h3>People read the declaration aloud</h3><p>Korean leaders gathered at a restaurant called Taehwagwan in Seoul to declare Korea’s independence. At nearby Tapgol Park, students and other people heard the declaration read aloud, then cheered and marched through the streets.</p></div>
+        </article>
+        <article class="panel">
+          <div class="panel-art"><canvas id="march" width="640" height="280" aria-hidden="true"></canvas></div>
+          <div class="panel-body"><span class="chapter">IN THE WEEKS THAT FOLLOWED</span><h3>More towns joined in</h3><p>Students, farmers, and shopkeepers joined marches across Korea. Japanese police and soldiers used force to stop the protests. Many people were arrested, injured, or killed.</p></div>
+        </article>
+      </div>
+    </section>
+    <section id="timeline">
+      <h2>From colonial rule to liberation</h2>
+      <ol class="timeline">
+        <li><strong>1910</strong>Japan takes control of Korea.</li>
+        <li><strong>March 1, 1919</strong>Protesters in several Korean cities call for independence.</li>
+        <li><strong>April 11, 1919</strong>Independence leaders set up a temporary Korean government in Shanghai, China.</li>
+        <li><strong>August 15, 1945</strong>Korea is liberated from Japanese rule at the end of World War II.</li>
+      </ol>
+    </section>
+    <section class="band" aria-labelledby="people">
+      <span class="chapter">A STUDENT IN THE MOVEMENT</span>
+      <h2 id="people">Yu Gwan-sun <span lang="ko">(유관순)</span></h2>
+      <p>On April 1, 1919, a teenage student named <strong>Yu Gwan-sun</strong> helped lead a protest at Aunae Market near her home in Cheonan. She stood with people from her community as they called for a free Korea. She was arrested and died in prison the following year.</p>
+    </section>
+    <section id="words">
+      <h2>Three Korean words to know</h2>
+      <dl class="words">
+        <div><dt>Samil Undong <span lang="ko">(삼일운동)</span></dt><dd>The Korean name for the movement. <i>Samil</i> refers to March 1, and <i>undong</i> means “movement.”</dd></div>
+        <div><dt>Manse <span lang="ko">(만세)</span></dt><dd>“Long live!” Protesters shouted <span lang="ko">대한 독립 만세!</span> (“Long live Korean independence!”)</dd></div>
+        <div><dt>Samiljeol <span lang="ko">(삼일절)</span></dt><dd>The March 1 public holiday in South Korea that honors the movement.</dd></div>
+      </dl>
+    </section>
+    <section id="quiz" class="quiz">
+      <h2>Check what you remember</h2>
+      <p>Think of an answer, then select the question to reveal it.</p>
+      <details><summary>When did the March First Movement begin?</summary><p><strong>March 1, 1919.</strong> The movement is named after that day.</p></details>
+      <details><summary>What did the protesters want?</summary><p><strong>An independent Korea.</strong> They wanted Koreans to decide how their country was governed.</p></details>
+      <details><summary>Where did Yu Gwan-sun help lead a protest?</summary><p><strong>Aunae Market in Cheonan.</strong> She protested there with her neighbors on April 1, 1919.</p></details>
+    </section>
+    <section class="legacy" aria-labelledby="remember">
+      <h2 id="remember">Why March 1 still matters</h2>
+      <p>It would take 26 more years for Korea to be free from Japanese rule. The marches of 1919 helped inspire a Korean government in exile and gave people another way to keep working for independence. Each March 1, South Korea remembers the people who stood beside their neighbors and spoke up for their country.</p>
+    </section>
+    <section id="fact-check" class="fact-check" lang="ko" aria-labelledby="fact-check-title">
+      <h2 id="fact-check-title">3·1운동 팩트체크</h2>
+      <p>본문, 삽화, 연표, 용어 설명, 퀴즈에 나온 주장을 검증했습니다. 여러 곳에 반복된 내용은 한 번만 표시했습니다.</p>
+      <ul class="fact-legend" aria-label="판정 기준">
+        <li><span class="fact-status fact-status--true">팩트</span> 근거로 확인</li>
+        <li><span class="fact-status fact-status--partial">부분 사실</span> 핵심은 맞지만 맥락 보완 필요</li>
+        <li><span class="fact-status fact-status--false">거짓</span> 근거와 모순</li>
+      </ul>
+      <table class="fact-table" aria-label="3·1운동 주장별 판정">
+        <thead>
+          <tr><th scope="col">페이지의 주장</th><th scope="col">확인 내용과 근거</th><th scope="col" class="fact-result">판정</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">3·1운동은 1919년 3월 1일에 시작됐다.</th>
+            <td>이날 독립선언과 만세시위가 시작됐다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400200">국사편찬위원회 · 3·1운동</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">운동의 이름은 시작일인 3월 1일에서 왔다.</th>
+            <td>‘삼일운동’의 ‘삼일(三一)’은 3월 1일을 가리킨다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400200">국사편찬위원회 · 3·1운동</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">시위의 목표는 한국의 독립과 자주 통치였다.</th>
+            <td>기미독립선언서는 조선이 독립국이며 조선인이 자주민임을 선언했다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/front/hm/view.do?levelId=hm_123_0040">국사편찬위원회 · 3·1 독립 선언서</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">시위대는 ‘대한 독립 만세’를 외쳤다.</th>
+            <td>아우내 장터 시위 기록 등에서 이 구호가 확인된다.
+              <ul class="fact-sources"><li><a href="https://search.i815.or.kr/dictionary/detail/print.do?id=614">독립기념관 · 아우내 만세시위</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">학생, 농민, 상인, 지역 주민이 시위에 참여했다.</th>
+            <td>학생과 시민의 거리 행진, 농민과 상인의 참여가 기록돼 있다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/front/ta/print.do?levelId=ta_e61_0030_0010_0030&amp;whereStr=">국사편찬위원회 · 3·1운동 참가층</a></li><li><a href="https://theme.archives.go.kr/next/koreaOfRecord/3_1.do">국가기록원 · 3·1절 기념 기록</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">시위대는 태극기를 들고 만세를 외쳤다.</th>
+            <td>선천과 아우내 시위에서 태극기를 든 기록이 있다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/front/nh/print.do?levelId=nh_047_0040_0020_0020_0020">국사편찬위원회 · 시위의 전국 확산</a></li><li><a href="https://search.i815.or.kr/dictionary/detail/print.do?id=614">독립기념관 · 아우내 만세시위</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">일본은 1910년에 한국을 병합했다.</th>
+            <td>대한제국 관보에 병합 조약이 1910년 8월 29일자로 실렸다.
+              <ul class="fact-sources"><li><a href="https://db.history.go.kr/id/gbdh_1910_08_29_c00001_00030">대한제국 관보 · 한일병합 조약</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">한국인들은 일본의 식민 통치를 받았다.</th>
+            <td>조선총독부가 설치됐고 일제는 헌병과 경찰을 동원해 식민 통치를 했다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/front/ta/print.do?levelId=ta_h42_0040_0030_0010&amp;whereStr=">국사편찬위원회 · 일제의 무단 통치</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">많은 한국인이 국권을 회복하고자 했다.</th>
+            <td>독립선언문과 전국적인 독립 시위에서 자주독립 요구가 확인된다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/front/hm/view.do?levelId=hm_123_0040">국사편찬위원회 · 3·1 독립 선언서</a></li><li><a href="https://contents.history.go.kr/front/nh/print.do?levelId=nh_047_0040_0020_0020_0020">국사편찬위원회 · 시위의 전국 확산</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">민족대표는 서울의 음식점 태화관에서 독립을 선언했다.</th>
+            <td>1919년 3월 1일 민족대표 33인 중 29명이 태화관에 모였다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/mobile/eh/view.do?code=&amp;levelId=eh_r0320_0010">국사편찬위원회 · 태화관과 탑골공원</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">인근 탑골공원에서 학생과 시민이 독립선언서를 듣고 만세를 부르며 행진했다.</th>
+            <td>학생과 시민은 탑골공원에서 별도로 선언서를 낭독한 뒤 서울 시내에서 시위했다.
+              <ul class="fact-sources"><li><a href="https://theme.archives.go.kr/next/koreaOfRecord/3_1.do">국가기록원 · 3·1절 기념 기록</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">1919년 3월 1일 여러 도시에서 독립 시위가 열렸다.</th>
+            <td>서울뿐 아니라 평양, 진남포, 안주, 의주, 선천, 원산에서도 이날 시위가 일어났다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/front/nh/print.do?levelId=nh_047_0040_0020_0020_0020">국사편찬위원회 · 시위의 전국 확산</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">시위는 이후 몇 주 동안 전국으로 퍼졌다.</th>
+            <td>3월 초 다른 도시로 이어졌고 이후 전국의 농촌 등으로 확산됐다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/front/nh/print.do?levelId=nh_047_0040_0020_0020_0020">국사편찬위원회 · 시위의 전국 확산</a></li><li><a href="https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0040_0050_0030_0020">국사편찬위원회 · 일본 군경의 시위 진압</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">일본 경찰과 군대는 시위를 무력으로 진압했다.</th>
+            <td>일제는 헌병, 경찰, 군인을 동원해 시위대를 탄압했다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0040_0050_0030_0020">국사편찬위원회 · 일본 군경의 시위 진압</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">진압으로 많은 사람이 체포되거나 다치거나 목숨을 잃었다.</th>
+            <td>여러 지역의 기록에서 체포, 부상, 사망 사례가 확인된다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/mobile/nh/view.do?levelId=nh_047_0040_0020_0020_0030_0050">국사편찬위원회 · 지역별 시위 피해</a></li><li><a href="https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0040_0050_0030_0020">국사편찬위원회 · 일본 군경의 시위 진압</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">독립운동가들은 1919년 4월 11일 중국 상하이에서 임시정부를 세웠다.</th>
+            <td>국가보훈부는 이날을 상하이 대한민국 임시정부 수립일로 설명한다.
+              <ul class="fact-sources"><li><a href="https://www.mpva.go.kr/english/contents.do?key=2102">국가보훈부 · 대한민국 임시정부</a></li><li><a href="https://contents.history.go.kr/front/hm/print.do?levelId=hm_123_0060&amp;tabId=01&amp;treeId=020107&amp;whereStr=">국사편찬위원회 · 대한민국 임시 헌장</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">한국은 제2차 세계대전이 끝난 1945년 8월 15일에 일본의 지배에서 해방됐다.</th>
+            <td>8월 15일은 광복일이자 일본의 항복 방송일이다. 일본의 공식 항복문서 서명은 9월 2일이었다.
+              <ul class="fact-sources"><li><a href="https://theme.archives.go.kr/next/anniversary/publicHoliday.do?anniversaryId=9803000000">국가기록원 · 광복절</a></li><li><a href="https://contents.history.go.kr/front/hm/view.do?levelId=hm_143_0030">국사편찬위원회 · 일본 항복 방송문</a></li><li><a href="https://www.archives.gov/milestone-documents/surrender-of-japan">미국 국립문서기록관리청 · 일본 항복문서</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--partial">부분 사실</span></td>
+          </tr>
+          <tr>
+            <th scope="row">유관순은 3·1운동에 참여한 10대 학생이었다.</th>
+            <td>1902년생으로, 1919년 이화여자고등보통학교 학생이었다.
+              <ul class="fact-sources"><li><a href="https://search.i815.or.kr/dictionary/detail/print.do?id=614">독립기념관 · 유관순 인명사전</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">유관순은 1919년 4월 1일 고향 인근 천안 아우내 장터 시위를 공동으로 이끌었다.</th>
+            <td>천안 용두리 출신인 유관순은 지역 주민들과 함께 병천 아우내 장터의 독립 만세 시위를 준비하고 이끌었다.
+              <ul class="fact-sources"><li><a href="https://search.i815.or.kr/dictionary/detail/print.do?id=614">독립기념관 · 유관순 인명사전</a></li><li><a href="https://edu.mpva.go.kr/contpopup/contDetail.do?contNo=774">국가보훈부 · 유관순 열사</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">유관순은 체포됐다.</th>
+            <td>시위 뒤 체포돼 재판을 받고 서대문감옥에 수감됐다.
+              <ul class="fact-sources"><li><a href="https://search.i815.or.kr/dictionary/detail/print.do?id=614">독립기념관 · 유관순 인명사전</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">유관순은 시위 이듬해 옥중에서 숨졌다.</th>
+            <td>1920년 9월 28일 서대문감옥에서 순국했다.
+              <ul class="fact-sources"><li><a href="https://search.i815.or.kr/dictionary/detail/print.do?id=614">독립기념관 · 유관순 인명사전</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">‘삼일운동’은 이 사건의 한국어 이름이며 ‘운동’은 ‘movement’라는 뜻이다.</th>
+            <td>사건명은 3·1운동 또는 삼일운동이고, ‘운동’은 이 문맥에서 목적을 이루기 위한 활동을 뜻한다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400200">국사편찬위원회 · 3·1운동</a></li><li><a href="https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=69521&amp;lang=eng">국립국어원 · ‘운동’</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">‘만세!’는 ‘Long live!’라는 뜻이다.</th>
+            <td>성원이나 기원을 담아 외치는 구호다. ‘대한 독립 만세!’는 문맥에 맞게 ‘Long live Korean independence!’로 옮길 수 있다.
+              <ul class="fact-sources"><li><a href="https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=57304">국립국어원 · ‘만세를 부르다’</a></li><li><a href="https://search.i815.or.kr/dictionary/detail/print.do?id=614">독립기념관 · 아우내 만세시위</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">삼일절은 대한민국에서 3·1운동을 기념하는 3월 1일 공휴일이다.</th>
+            <td>3월 1일은 법정 국경일이자 공휴일이며, 국가기록원은 3·1운동과 독립정신을 기리는 날로 설명한다.
+              <ul class="fact-sources"><li><a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=165523&amp;viewCls=lsRvsDocInfoR">국가법령정보센터 · 국경일에 관한 법률</a></li><li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029728073">국가법령정보센터 · 관공서의 공휴일에 관한 규정</a></li><li><a href="https://theme.archives.go.kr/next/koreaOfRecord/3_1.do">국가기록원 · 3·1절 기념 기록</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">3·1운동이 시작되고 약 26년 뒤에 광복을 맞았다.</th>
+            <td>1919년 3월 1일부터 1945년 8월 15일까지 약 26년 5개월이 지났다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/mobile/kc/view.do?levelId=kc_i400200">국사편찬위원회 · 3·1운동</a></li><li><a href="https://theme.archives.go.kr/next/anniversary/publicHoliday.do?anniversaryId=9803000000">국가기록원 · 광복절</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+          <tr>
+            <th scope="row">3·1운동은 망명 임시정부 수립의 계기가 됐고 임시정부는 독립운동을 이어갔다.</th>
+            <td>임시헌장은 3·1 독립선언을 정부 수립의 배경으로 제시하며, 임시정부는 국외에서 독립운동을 전개했다.
+              <ul class="fact-sources"><li><a href="https://contents.history.go.kr/front/hm/print.do?levelId=hm_123_0060&amp;tabId=01&amp;treeId=020107&amp;whereStr=">국사편찬위원회 · 대한민국 임시 헌장</a></li><li><a href="https://www.mpva.go.kr/english/contents.do?key=2102">국가보훈부 · 대한민국 임시정부</a></li></ul>
+            </td>
+            <td class="fact-result"><span class="fact-status fact-status--true">팩트</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <h2>Sources and further reading</h2>
+    <ul>
+      <li><a href="https://www.nfm.go.kr/user/month12Bbs/english/81/977/Month12BbsEngList.do?bbsCategoryIdxs=&amp;bbsDataIdx=20571">National Folk Museum of Korea · Samiljeol</a></li>
+      <li><a href="https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=168718">Korea.net · The March First Independence Movement</a></li>
+      <li><a href="https://www.korea.net/NewsFocus/HonoraryReporters/view?articleId=144383">Korea.net · Yu Gwan-sun</a></li>
+      <li><a href="https://www.mpva.go.kr/english/contents.do?key=2102">Ministry of Patriots and Veterans Affairs · The Provisional Government</a></li>
+      <li><a href="https://www.korea.net/Government/Current-Affairs/National-Affairs?affairId=2821">Korea.net · National Liberation Day</a></li>
+      <li><a href="https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_40&amp;levelId=kc_r400400">National Institute of Korean History · Taehwagwan and Tapgol Park (in Korean)</a></li>
+    </ul>
+  </div></footer>
+  <script>
+    (() => {
+      const ink = '#17263f';
+
+      function draw(id, render) {
+        const canvas = document.getElementById(id);
+        const ctx = canvas.getContext('2d');
+        ctx.scale(2, 2);
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        const shape = (path, color, edge = ink, width = 2.4) => {
+          const outline = new Path2D(path);
+          if (color) {
+            ctx.fillStyle = color;
+            ctx.fill(outline);
+          }
+          if (edge) {
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = width;
+            ctx.stroke(outline);
+          }
+        };
+        const oval = (x, y, rx, ry, color, edge = '', width = 2.4) => {
+          ctx.beginPath();
+          ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+          if (color) {
+            ctx.fillStyle = color;
+            ctx.fill();
+          }
+          if (edge) {
+            ctx.strokeStyle = edge;
+            ctx.lineWidth = width;
+            ctx.stroke();
+          }
+        };
+        const group = (x, y, scale, angle, artwork) => {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(scale, scale);
+          ctx.rotate(angle);
+          artwork();
+          ctx.restore();
+        };
+
+        function flag(x, y, size, angle) {
+          group(x, y, size, angle, () => {
+            shape('M0 2V167', '', ink, 5);
+            shape('M0 3H106V73H0Z', '#fffaf0');
+            group(53, 38, 1, .46, () => {
+              oval(0, 0, 14, 14, '#4c709c');
+              shape('M-14 0A14 14 0 0 1 14 0A7 7 0 0 1 0 0A7 7 0 0 0 -14 0Z', '#cb5149', '');
+            });
+            const bars = [
+              [26, 21, -.9, [0, 0, 0]], [80, 21, .9, [1, 0, 1]],
+              [26, 55, .9, [0, 1, 0]], [80, 55, -.9, [1, 1, 1]]
+            ];
+            bars.forEach(([dx, dy, turn, lines]) => group(dx, dy, 1, turn, () => {
+              lines.forEach((broken, index) => {
+                const at = index * 3.4 - 3.4;
+                const line = broken ? `M-7 ${at}H-1.5M1.5 ${at}H7` : `M-7 ${at}H7`;
+                shape(line, '', ink, 1.75);
+              });
+            }));
+          });
+        }
+
+        function house(x, y, size, roof = '#517287') {
+          group(x, y, size, 0, () => {
+            shape('M-51 8H53V59H-51Z', '#eef7eb');
+            shape('M-78 10Q-59 3 -46 -17Q0 -9 46 -17Q59 3 78 10Q0 28 -78 10Z', roof);
+            shape('M-74 10Q0 17 74 10M-50 29H52M-32 30V58M-11 30V58M12 30V58M34 30V58', '', ink, 1.6);
+          });
+        }
+
+        function person(x, y, size, coat, hair, skin, pose = 1) {
+          group(x, y, size, 0, () => {
+            const raised = pose === 1 ? 'M35 20Q58 12 62 -24L77 -16Q76 36 46 58' : 'M35 20Q58 25 69 57L53 69L33 47';
+            shape(`${raised}Z`, coat);
+            if (pose === 1) {
+              shape('M62 -24L63 -34Q62 -43 68 -47Q74 -48 79 -41L80 -29L77 -16Z', skin);
+              shape('M65 -30L72 -32', '', ink, 1.4);
+            }
+            shape('M-23 16Q-50 21 -65 70L-47 80L-23 49', coat);
+            shape('M-50 74Q-59 75 -56 85Q-51 90 -44 81Z', skin);
+            shape('M-25 15Q5 5 33 18Q47 47 55 105H-52Q-46 53 -25 15Z', coat);
+            shape('M-18 14L5 40L26 16L34 20L7 51L-26 21Z', '#fff6dd');
+            shape('M6 50L-3 105M7 52Q24 56 26 77M7 52Q5 66 18 72', '', ink, 1.5);
+            if (hair === 'bun') oval(-30, -26, 17, 19, ink);
+            if (hair === 'braid') shape('M-27 -13Q-51 -3 -49 32Q-42 43 -35 26L-14 -10Z', ink);
+            oval(0, -16, 34, 37, skin, ink);
+            oval(-32, -13, 7, 9, skin, ink, 1.8);
+            shape('M-35 -19Q-41 -63 -3 -61Q31 -64 36 -27Q21 -32 13 -45Q-1 -28 -35 -19Z', hair === 'cap' ? '#48596a' : '#343744');
+            if (hair === 'cap') shape('M-35 -39Q-6 -29 37 -40M-35 -40Q-27 -64 7 -63Q27 -62 37 -40', '', ink, 2);
+            oval(-11, -15, 2.5, 4, ink);
+            oval(13, -15, 2.5, 4, ink);
+            oval(-17, -5, 5.5, 3, '#ed9e7d');
+            oval(20, -6, 5, 3, '#ed9e7d');
+            shape('M-7 -3Q3 1 12 -4Q11 13 2 13Q-6 12 -7 -3Z', '#803e3c', ink, 1.7);
+            shape('M-2 9Q3 4 8 9', '', '#f39a93', 2);
+          });
+        }
+
+        render({ ctx, shape, oval, group, flag, house, person });
+      }
+
+      draw('cover', ({ ctx, shape, oval, flag, house, person }) => {
+        oval(306, 222, 164, 164, '#ffb9a6');
+        for (let row = 0; row < 20; row += 1) {
+          for (let col = 0; col < 28; col += 1) {
+            const x = 97 + col * 13;
+            const y = 34 + row * 12;
+            if ((x - 306) ** 2 + (y - 222) ** 2 < 161 ** 2) oval(x, y, 1.2, 1.2, '#d87777');
+          }
+        }
+        shape('M0 339Q92 269 160 294Q219 249 302 308Q417 251 540 311V410H0Z', '#64a8a5', '');
+        house(116, 263, .78);
+        house(227, 279, .71);
+        house(471, 247, 1.01);
+        shape('M379 311H540V371H379Z', '#d6eee4');
+        shape('M367 309Q457 307 540 306M392 324H540M392 337H540', '', '#53798a', 1.3);
+        flag(362, 54, 1.23, .17);
+        flag(138, 103, .94, -.27);
+        person(114, 294, .93, '#779fc0', 'cap', '#edba91');
+        person(438, 315, 1.06, '#ee9686', 'bun', '#ecb68c', 0);
+        person(343, 296, 1.21, '#6ebba7', 'cap', '#edb389');
+        person(234, 309, 1.36, '#fcfbef', 'braid', '#f3bb8e');
+        shape('M230 77Q229 45 272 38Q309 29 324 52Q345 88 316 110Q297 125 265 118L245 134L248 111Q231 100 230 77Z', '#fbfffa');
+        ctx.fillStyle = '#a33341';
+        ctx.font = '900 25px "Malgun Gothic", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('만세!', 281, 87);
+        shape('M205 50L194 32M216 41L216 29M330 121L345 130M338 108L354 108M475 115L484 100M484 126L500 121M93 159L82 146M81 181L63 178', '', '#a33341', 3);
+        shape('M106 107L113 120L127 125L113 131L107 144L102 131L88 125L102 121Z', '#fbfffa', ink, 1.6);
+      });
+
+      draw('town', ({ shape, oval, house }) => {
+        oval(230, 51, 37, 37, '#ffb7a7');
+        shape('M0 103Q65 42 124 87Q186 52 255 97Q290 73 320 85V140H0Z', '#76b8b3', '');
+        house(67, 78, .78);
+        house(174, 86, 1.06, '#415d7c');
+        house(274, 94, .68);
+        shape('M11 131L29 125M37 139L51 134M238 130L249 125', '', '#497e84', 1.5);
+      });
+
+      draw('letter', ({ ctx, shape, oval, group }) => {
+        oval(164, 70, 61, 59, '#f1f6ee');
+        group(143, 15, 1, .2, () => {
+          shape('M0 5H79V111H-20Q-14 108 -8 91Z', '#acbdb9', '');
+        });
+        group(134, 10, 1, .18, () => {
+          shape('M0 0H79V107H-15Q-9 101 -8 88Z', '#fffcf0');
+          shape('M6 38H66M4 49H67M3 60H66M1 72H49M0 85H37', '', '#53798a', 2);
+          ctx.font = '800 9px "Segoe UI", sans-serif';
+          ctx.fillStyle = '#a33341';
+          ctx.fillText('DECLARATION', 6, 16);
+          ctx.fillText('OF INDEPENDENCE', 6, 28, 68);
+          oval(61, 89, 8, 8, '', '#a33341', 2);
+        });
+        shape('M102 22L90 12M94 39L75 37M227 31L241 21M235 48L255 47', '', '#587f80', 2.4);
+      });
+
+      draw('march', ({ shape, oval, flag, person }) => {
+        oval(168, 82, 89, 72, '#fff0e2');
+        flag(221, 10, .57, .24);
+        flag(77, 26, .53, -.22);
+        person(121, 106, .65, '#779fc0', 'bun', '#edb389', 0);
+        person(220, 111, .64, '#6ebba7', 'cap', '#efbc96', 0);
+        person(170, 104, .79, '#fcfbef', 'braid', '#f3bb8e');
+        shape('M125 30L116 21M163 22V10M181 24L188 16', '', '#a33341', 2.6);
+      });
+    })();
+  </script>
+</body>
+</html>
